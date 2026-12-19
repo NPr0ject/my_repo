@@ -61,7 +61,10 @@ def main():
     plt.close(fig)
 
     joblib.dump(
-        {"model": model, "defaults": X_train.median().to_dict()},
+        {
+            "models": {"Dummy": dummy, "Ridge": model},
+            "defaults": X_train.median().to_dict(),
+        },
         ARTIFACTS / "model.joblib",
     )
 
